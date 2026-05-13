@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router";
 import Dashboard from "./pages/Dashboard";
-import TaskEditor from "./components/TaskEditor";
 import ProjectPage from "./pages/ProjectPage";
 import { starterProjects } from "./data/starterProjects";
 import "./App.css";
