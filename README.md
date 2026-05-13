@@ -1,24 +1,18 @@
 # DevFlow
 
-DevFlow is a React workflow management app for software projects. It allows users to create projects, manage tasks, track progress, filter work, and persist changes locally in the browser.
-
-This project was built as a portfolio-focused React application to practice common front-end patterns used in real-world apps, including routing, reusable components, lifted state, controlled forms, derived UI state, and localStorage persistence.
+DevFlow is a React workflow management app for software projects. Users can create projects, manage tasks, track progress, filter work, and save changes locally in the browser.
 
 ## Features
 
 - Create, edit, and delete projects
 - Create, edit, delete, and update tasks
-- Project detail pages with React Router
-- Task search by title or description
-- Task filtering by status, priority, and type
-- Task sorting by newest, oldest, priority, status, and type
-- Dashboard summary metrics
-- Project-level task summary metrics
+- Search, filter, and sort tasks
+- Dashboard and project-level summary metrics
 - Project progress bars based on completed tasks
+- React Router project detail pages
 - localStorage persistence across page refreshes
 - Reset demo data option
-- Defensive handling for older or incomplete persisted data
-- Responsive, portfolio-ready UI
+- Responsive UI
 
 ## Tech Stack
 
@@ -29,44 +23,95 @@ This project was built as a portfolio-focused React application to practice comm
 - CSS
 - localStorage
 
-## React Concepts Practiced
+## Getting Started
 
-This app was built to practice common React concepts, including:
+### Prerequisites
 
-- Component-based architecture
-- Props and reusable components
-- useState for local and shared state
-- useEffect for syncing state with localStorage
-- React Router for multi-page navigation
-- Controlled form inputs
-- Conditional rendering
-- Array methods such as map, filter, sort, and flatMap
-- Derived state for dashboard metrics, task counts, and progress bars
-- Immutable state updates for nested project/task data
+Make sure you have Node.js and npm installed.
+
+```bash
+node -v
+npm -v
+```
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mRaphinityz/devflow.git
+```
+
+Navigate into the project folder:
+
+```bash
+cd devflow
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in your terminal, usually:
+
+```txt
+http://localhost:5173
+```
+
+## Usage
+
+From the dashboard, users can create new projects, view project progress, and open individual project pages.
+
+Inside a project, users can add tasks, edit task details, update task status, delete tasks, and use search/filter/sort controls to manage the task list.
+
+Project and task changes are saved with localStorage, so data remains available after refreshing the browser.
 
 ## Project Structure
 
 ```txt
 src/
   components/
-    DashboardStats.jsx
-    ProjectCard.jsx
-    ProjectEditor.jsx
-    ProjectForm.jsx
-    ProjectSummary.jsx
-    TaskCard.jsx
-    TaskEditor.jsx
-    TaskFilters.jsx
-    TaskForm.jsx
-
   data/
-    starterProjects.js
-
   pages/
-    Dashboard.jsx
-    ProjectPage.jsx
-
   App.jsx
   App.css
   index.css
   main.jsx
+```
+
+## Available Scripts
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Future Improvements
+
+- Add createdAt timestamps for accurate newest/oldest sorting
+- Extract reusable constants and custom hooks
+- Add dark mode
+- Add drag-and-drop task columns
+- Add screenshots and a live demo link
+- Add backend or mock API integration
