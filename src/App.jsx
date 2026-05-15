@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router";
 import Dashboard from "./pages/Dashboard";
+import ThemeToggle from "./components/ThemeToggle";
 import ProjectPage from "./pages/ProjectPage";
 import { starterProjects } from "./data/starterProjects";
 import "./App.css";
 
 const STORAGE_KEY = "devflow-projects";
+const THEME_STORAGE_KEY = "devflow-theme";
 
 // App is the top-level component for DevFlow.
 //
@@ -30,21 +32,29 @@ function App() {
     }
   });
 
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+    return savedTheme === "dark" ? "dark" : "light";
+  });
+
   useEffect(() => {
     // Keep localStorage in sync whenever projects change.
     // This gives us persistence across page refreshes.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
   }, [projects]);
 
+  useEffect(() => {
+    // Store the user's theme preference and apply it to the root HTML element.
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
   function handleAddProject(newProject) {
-    // Add new projects at the top so newly created work is immediately visible.
-    // We return a new array instead of mutating the existing projects state.
     setProjects((currentProjects) => [newProject, ...currentProjects]);
   }
 
   function handleUpdateProject(projectId, updatedProjectFields) {
-    // Update only the matching project while preserving its existing tasks.
-    // This keeps project metadata editable without accidentally wiping task data.
     setProjects((currentProjects) =>
       currentProjects.map((project) => {
         if (project.id !== projectId) {
@@ -60,17 +70,12 @@ function App() {
   }
 
   function handleDeleteProject(projectId) {
-    // Remove the project from state. The localStorage effect will persist
-    // this updated list automatically.
     setProjects((currentProjects) =>
       currentProjects.filter((project) => project.id !== projectId)
     );
   }
 
   function handleAddTask(projectId, newTask) {
-    // React state should be treated as immutable.
-    // Instead of editing the existing project directly, we create a new projects
-    // array and only replace the project that is receiving the new task.
     setProjects((currentProjects) =>
       currentProjects.map((project) => {
         if (project.id !== projectId) {
@@ -86,10 +91,6 @@ function App() {
   }
 
   function handleUpdateTaskStatus(projectId, taskId, newStatus) {
-    // Updating nested state means rebuilding each level that changes:
-    // projects array -> matching project object -> matching task object.
-    //
-    // This keeps React state immutable and predictable.
     setProjects((currentProjects) =>
       currentProjects.map((project) => {
         if (project.id !== projectId) {
@@ -114,8 +115,6 @@ function App() {
   }
 
   function handleUpdateTask(projectId, taskId, updatedTaskFields) {
-    // Update a task's editable fields while preserving anything else stored
-    // on the task object, such as id or future metadata like createdAt.
     setProjects((currentProjects) =>
       currentProjects.map((project) => {
         if (project.id !== projectId) {
@@ -140,8 +139,6 @@ function App() {
   }
 
   function handleDeleteTask(projectId, taskId) {
-    // filter returns a new array containing only the tasks we want to keep.
-    // This is the safest way to remove an item from React state.
     setProjects((currentProjects) =>
       currentProjects.map((project) => {
         if (project.id !== projectId) {
@@ -157,14 +154,19 @@ function App() {
   }
 
   function handleResetProjects() {
-    // Reset both React state and localStorage-backed data.
-    // Because projects is synced to localStorage with useEffect, updating state
-    // here is enough to overwrite the saved version on the next render.
     setProjects(starterProjects);
+  }
+
+  function handleToggleTheme() {
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
   }
 
   return (
     <main className="app-shell">
+      <div className="app-toolbar">
+        <ThemeToggle theme={theme} onToggleTheme={handleToggleTheme} />
+      </div>
+
       <Routes>
         <Route
           path="/"
